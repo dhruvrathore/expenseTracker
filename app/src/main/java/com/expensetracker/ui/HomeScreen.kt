@@ -1,5 +1,6 @@
 package com.expensetracker.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +39,8 @@ fun HomeScreen(
     state: HomeUiState,
     onAddClick: () -> Unit,
     onOpenDrawer: () -> Unit,
-    onSetLimit: (String) -> String?
+    onSetLimit: (String) -> String?,
+    onSpentClick: () -> Unit
 ) {
     var showLimitDialog by remember { mutableStateOf(false) }
 
@@ -97,7 +99,8 @@ fun HomeScreen(
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
                         color = if (state.isOverBudget) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable(onClick = onSpentClick)
                     )
                     Text(
                         text = "Spent ${state.totalSpent.asCurrency()} of ${state.monthlyLimit.asCurrency()}",
