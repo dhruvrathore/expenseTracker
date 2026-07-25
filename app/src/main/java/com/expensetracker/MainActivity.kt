@@ -231,7 +231,8 @@ private fun ExpenseTrackerApp(repository: ExpenseRepository) {
                     state = state,
                     onAddClick = { navController.navigate(Routes.ADD) },
                     onOpenDrawer = openDrawer,
-                    onSetLimit = viewModel::setMonthlyLimit
+                    onSetLimit = viewModel::setMonthlyLimit,
+                    onSpentClick = { navController.navigate(Routes.TRANSACTIONS) }
                 )
             }
             composable(Routes.CATEGORIES) {
